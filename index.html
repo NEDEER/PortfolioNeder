@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mejri Neder &mdash; Embedded Systems &amp; IoT Graduate | Robotics, PCB &amp; Computer Vision</title>
+<meta name="description" content="Mejri Neder — Embedded Systems &amp; IoT Graduate (FSM Monastir) and Electronics Technician at Vr Mania (Kuwait). Firmware (C/C++, Python, VHDL, STM32, ESP32, FPGA), NedBot ASD Robotics, ROS 2, YOLOv8 &amp; OpenCV.">
+<meta property="og:title" content="Mejri Neder &mdash; Embedded Systems &amp; IoT Engineer | Robotics &amp; Edge AI">
+<meta property="og:description" content="Embedded Systems &amp; IoT Graduate building NedBot, Smart Glasses (93%), PID Line Followers, ROS 2 robotics, and YOLOv8 Edge AI pipelines. 2nd Prize WolfBot 2.0 &amp; SquidBots 5.0.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://github.com/NEDEER">
+<meta property="og:image" content="./images/perfil.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mejri Neder &mdash; Embedded Systems &amp; Robotics Portfolio">
+<meta name="twitter:description" content="Embedded Systems, IoT, Robotics, FPGA/PCB &amp; Computer Vision Portfolio &mdash; Vr Mania (Kuwait) / FSM Robotech.">
+<meta name="keywords" content="Mejri Neder, Neder Mejri, Embedded Systems, IoT, Vr Mania Kuwait, SOTUMO, NedBot, FSM Robotech, STM32, ESP32, Raspberry Pi 5, FPGA, VHDL, ROS 2, Gazebo, YOLOv8, OpenCV, MediaPipe, KiCad, SolidWorks, WolfBot, SquidBots">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Mejri Neder",
+    "jobTitle": "Embedded Systems & IoT Graduate — Electronics Technician & VR Operator",
+    "description": "Embedded Systems & IoT Graduate with strong background in electronics, firmware (C/C++, Python, VHDL, MATLAB), robotics (NedBot, ROS 2, PID), and Edge AI vision.",
+    "email": "mailto:mejrynder@gmail.com",
+    "telephone": "+96551720937",
+    "url": "https://github.com/NEDEER",
+    "sameAs": [
+      "https://www.linkedin.com/in/mejri-neder-321a402a2/",
+      "https://github.com/NEDEER",
+      "https://www.instagram.com/mejri_needer.exe/",
+      "https://www.facebook.com/mejri.neder.821892/"
+    ],
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Kuwait & Monastir",
+      "addressCountry": "KW"
+    },
+    "affiliation": [
+      { "@type": "Organization", "name": "Vr Mania — Avenues Mall, Kuwait" },
+      { "@type": "Organization", "name": "Robotech Club — Faculty of Sciences of Monastir" }
+    ],
+    "knowsAbout": ["C", "C++", "Python", "VHDL", "MATLAB", "Arduino", "Raspberry Pi 5", "ESP32", "STM32", "FPGA", "PCB Design", "KiCad", "SolidWorks", "PID Control", "ROS 2", "Gazebo", "OpenCV", "MediaPipe", "YOLOv8", "Flask"]
+  }
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#x2699;</text></svg>">
+<link rel="dns-prefetch" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="./models/pcb-geom.js" as="fetch" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- WebGL Circuit & Spatial Canvas Background -->
+<canvas id="sacredGeometry" aria-hidden="true"></canvas>
+<canvas id="lusionFluidCanvas" aria-hidden="true"></canvas>
+
+<!-- Skip to content -->
+<a href="#hero" class="skip-to-content" style="position:absolute;top:-100%;left:50%;transform:translateX(-50%);background:#3b66f5;color:#f8fafc;padding:8px 24px;border-radius:4px;font-weight:600;z-index:100000;text-decoration:none;transition:top 0.2s">Skip to main content</a>
+
+<!-- Electronic & High-Voltage PCB Power-Up Preloader -->
+<div class="loader elec-loader" id="loader" aria-hidden="true">
+  <canvas id="loaderCircuitCanvas" aria-hidden="true"></canvas>
+  <span class="lusion-cross tl">+</span>
+  <span class="lusion-cross tr">+</span>
+  <span class="lusion-cross bl">+</span>
+  <span class="lusion-cross br">+</span>
+  <div class="lusion-loader-center elec-loader-console">
+    <div class="elec-loader-top">
+      <div class="lusion-loader-eyebrow">MEJRI NEDER &bull; EMBEDDED POWER BENCH</div>
+      <div class="elec-telemetry-chips">
+        <span class="elec-chip-badge" id="loaderVolt">00.0V</span>
+        <span class="elec-chip-badge is-freq" id="loaderFreq">000.0 MHz</span>
+      </div>
+    </div>
+
+    <div class="elec-bench-row">
+      <div class="elec-ic-module" aria-hidden="true">
+        <div class="elec-pins-row top"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="elec-pins-col left"><i></i><i></i><i></i><i></i></div>
+        <div class="elec-ic-body">
+          <span class="elec-ic-notch"></span>
+          <div class="elec-ic-model">STM32F407</div>
+          <div class="elec-ic-sub">ESP32 // AI</div>
+          <div class="elec-ic-led"></div>
+        </div>
+        <div class="elec-pins-col right"><i></i><i></i><i></i><i></i></div>
+        <div class="elec-pins-row bottom"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="elec-scope-wrap">
+        <div class="elec-scope-head">
+          <span>CH1: 24V BUS RIPPLE</span>
+          <span>CH2: PWM SYNC</span>
+        </div>
+        <canvas id="loaderScopeCanvas"></canvas>
+      </div>
+    </div>
+
+    <div class="lusion-loader-bar-wrap elec-charge-wrap">
+      <div class="lusion-loader-fill elec-charge-fill" id="loaderFill">
+        <span class="elec-spark-tip" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="elec-stage-pills" id="loaderStagePills" aria-hidden="true">
+      <span class="elec-stage-pill is-lit" data-threshold="0">24V RAIL</span>
+      <span class="elec-stage-pill" data-threshold="28">168MHz CLK</span>
+      <span class="elec-stage-pill" data-threshold="56">6-DOF IO</span>
+      <span class="elec-stage-pill" data-threshold="84">EDGE AI OK</span>
+    </div>
+
+    <div class="lusion-loader-footer">
+      <span class="loader-text" id="loaderStatusText">ENERGIZING 24V DC CAPACITOR BANK</span>
+      <span class="lusion-loader-pct" id="loaderPct">00%</span>
+    </div>
+  </div>
+  <div class="elec-loader-skip">CLICK ANYWHERE TO SURGE TO 100% &#x26A1;</div>
+</div>
+
+<!-- Custom Smart Magnetic Cursor -->
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"><span class="cursor-label" id="cursorLabel"></span></div>
+
+<!-- Lusion Floating Studio Header -->
+<nav id="mainNav" class="lusion-header" aria-label="Main navigation">
+  <a href="#hero" class="nav-logo lusion-brand">
+    <span class="lusion-brand-dot" aria-hidden="true"></span>
+    <span>MEJRI NEDER</span>
+  </a>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#hero">Index</a>
+    <a href="#reel">Approach</a>
+    <a href="#projects">Work</a>
+    <a href="#tunnel">Journey</a>
+    <a href="#playground">3D Lab</a>
+    <a href="#skills">Skills</a>
+    <a href="#cv">CV</a>
+  </div>
+
+  <div class="lusion-header-actions">
+    <button type="button" class="lusion-pill lusion-pill-cmd" id="cmdPaletteBtn" aria-label="Open Engineering Command Terminal (Ctrl+K)" title="Command Terminal (Ctrl+K)">
+      <span class="lusion-pill-text">CMD</span>
+      <span class="lusion-cmd-kbd">&#x2318;K</span>
+    </button>
+    <button type="button" class="lusion-pill lusion-pill-sound" id="soundToggleBtn" aria-label="Toggle Web Audio studio synthesizer" aria-pressed="false">
+      <span class="lusion-pill-text" id="soundToggleLabel">SOUND</span>
+      <span class="lusion-sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </button>
+    <a href="#contact" class="lusion-pill lusion-pill-primary" data-jump="#contact">
+      <span class="lusion-pill-text">LET'S TALK</span>
+      <span class="lusion-pill-circle" aria-hidden="true"><span class="lusion-pill-dot"></span><span class="lusion-pill-arrow">&rarr;</span></span>
+    </a>
+    <button type="button" class="lusion-pill lusion-pill-menu nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span class="lusion-pill-text" id="navMenuLabel">MENU</span>
+      <span class="lusion-menu-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Fullscreen Lusion Editorial Menu Drawer -->
+<div class="lusion-menu-overlay" id="lusionMenuOverlay" aria-hidden="true">
+  <div class="lusion-menu-inner">
+    <div class="lusion-menu-left">
+      <div class="lusion-menu-kicker">NAVIGATION DIRECTORY</div>
+      <div class="lusion-menu-links">
+        <a href="#hero" class="lusion-menu-link"><span>01</span><strong>Spatial Intro &amp; 3D Circuit</strong><em>&#x2192;</em></a>
+        <a href="#reel" class="lusion-menu-link"><span>02</span><strong>Bold Ideas &amp; Showreel</strong><em>&#x2192;</em></a>
+        <a href="#projects" class="lusion-menu-link"><span>03</span><strong>Featured Work (29)</strong><em>&#x2192;</em></a>
+        <a href="#tunnel" class="lusion-menu-link"><span>04</span><strong>4-Stage Journey Portal</strong><em>&#x2192;</em></a>
+        <a href="#playground" class="lusion-menu-link"><span>05</span><strong>3D Robot Lab</strong><em>&#x2192;</em></a>
+        <a href="#skills" class="lusion-menu-link"><span>06</span><strong>Technical Superpowers</strong><em>&#x2192;</em></a>
+        <a href="#cv" class="lusion-menu-link"><span>07</span><strong>Curriculum Vitae</strong><em>&#x2192;</em></a>
+        <a href="#contact" class="lusion-menu-link"><span>08</span><strong>Let's Work Together</strong><em>&#x2192;</em></a>
+      </div>
+    </div>
+    <div class="lusion-menu-right">
+      <div class="lusion-menu-card">
+        <div class="lusion-menu-kicker">CURRENT ROLE</div>
+        <div class="lusion-menu-info-title">Vr Mania &mdash; Avenues Mall, Kuwait</div>
+        <p>Electronics Technician &amp; VR Systems Engineer &bull; 6-DOF Simulators, Double Chair UDP/APK &amp; ESP32 Relay POS Hardware.</p>
+        <button type="button" class="lusion-pill lusion-pill-glass lusion-replay-boot-btn" id="replayBootBtn">&#x26A1; REPLAY POWER-UP BOOT</button>
+        <button type="button" class="lusion-pill lusion-pill-glass lusion-replay-boot-btn" id="blueprintToggleBtn">&#x25A6; CAD BLUEPRINT GRID</button>
+      </div>
+      <div class="lusion-menu-card">
+        <div class="lusion-menu-kicker">DIRECT CHANNELS</div>
+        <div class="lusion-menu-socials">
+          <a href="mailto:mejrynder@gmail.com">mejrynder@gmail.com</a>
+          <a href="tel:+96551720937">+965 517 20937</a>
+          <a href="https://github.com/NEDEER" target="_blank" rel="noopener noreferrer">GitHub / NEDEER</a>
+          <a href="https://www.linkedin.com/in/mejri-neder-321a402a2/" target="_blank" rel="noopener noreferrer">LinkedIn / MEJRI NEDER</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Lusion Fixed Right-Edge Telemetry & Chapter Rail HUD -->
+<aside class="lusion-telemetry-rail" id="lusionTelemetryRail" aria-label="Section telemetry navigation">
+  <div class="lusion-rail-pct" id="scrollPctHud">000%</div>
+  <nav class="lusion-rail-dots" aria-label="Chapter quick jump">
+    <a href="#hero" class="lusion-rail-dot active" data-section="hero" data-target="#hero" data-jump="#hero" title="01 Spatial Intro" aria-label="Jump to Spatial Intro"><span></span><em>01</em></a>
+    <a href="#reel" class="lusion-rail-dot" data-section="reel" data-target="#reel" data-jump="#reel" title="02 Bold Ideas" aria-label="Jump to Bold Ideas"><span></span><em>02</em></a>
+    <a href="#vision" class="lusion-rail-dot" data-section="vision" data-target="#vision" data-jump="#vision" title="03 Vision" aria-label="Jump to Vision"><span></span><em>03</em></a>
+    <a href="#projects" class="lusion-rail-dot" data-section="projects" data-target="#projects" data-jump="#projects" title="04 Featured Work" aria-label="Jump to Featured Work"><span></span><em>04</em></a>
+    <a href="#tunnel" class="lusion-rail-dot" data-section="tunnel" data-target="#tunnel" data-jump="#tunnel" title="05 Journey Portal" aria-label="Jump to Journey Portal"><span></span><em>05</em></a>
+    <a href="#playground" class="lusion-rail-dot" data-section="playground" data-target="#playground" data-jump="#playground" title="06 R&amp;D Physics Lab" aria-label="Jump to R&D Physics Lab"><span></span><em>06</em></a>
+    <a href="#skills" class="lusion-rail-dot" data-section="skills" data-target="#skills" data-jump="#skills" title="07 Superpowers" aria-label="Jump to Superpowers"><span></span><em>07</em></a>
+    <a href="#cv" class="lusion-rail-dot" data-section="cv" data-target="#cv" data-jump="#cv" title="08 CV" aria-label="Jump to CV"><span></span><em>08</em></a>
+    <a href="#contact" class="lusion-rail-dot" data-section="contact" data-target="#contact" data-jump="#contact" title="09 Contact" aria-label="Jump to Contact"><span></span><em>09</em></a>
+  </nav>
+</aside>
+
+<main>
+<!-- ═══════════════════════════════════════════
+     HERO SECTION (Lusion Spatial Editorial)
+     ═══════════════════════════════════════════ -->
+<section class="hero lusion-hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div id="particles"></div>
+
+  <div class="lusion-hero-frame">
+    <span class="lusion-cross tl">+</span>
+    <span class="lusion-cross tr">+</span>
+    <span class="lusion-cross bl">+</span>
+    <span class="lusion-cross br">+</span>
+
+    <div class="hero-overline lusion-eyebrow" data-editable="overline">EMBEDDED SYSTEMS &bull; ROBOTICS &bull; EDGE AI &bull; IOT ENGINEERING</div>
+    <h1 class="lusion-hero-title" data-editable="name">Mejri<br>Neder</h1>
+    <p class="subtitle lusion-hero-sub" data-editable="subtitle">Designing custom PCBs, real-time embedded firmware, autonomous robotics, and Edge AI vision systems &mdash; bridging low-level hardware engineering, motion control, and connected smart systems.</p>
+
+    <div class="hero-cta lusion-hero-cta">
+      <a href="#projects" class="lusion-pill lusion-pill-solid" data-jump="#projects">
+        <span class="lusion-pill-text">VIEW SELECTED WORK</span>
+        <span class="lusion-pill-circle" aria-hidden="true"><span class="lusion-pill-dot"></span><span class="lusion-pill-arrow">&rarr;</span></span>
+      </a>
+      <button type="button" class="lusion-pill lusion-pill-glass" id="heroCvBtn">
+        <span class="lusion-pill-text">CURRICULUM VITAE</span>
+        <span class="lusion-pill-circle" aria-hidden="true"><span class="lusion-pill-dot"></span><span class="lusion-pill-arrow">&rarr;</span></span>
+      </button>
+      <a href="https://www.linkedin.com/in/mejri-neder-321a402a2/" target="_blank" rel="noopener noreferrer" class="lusion-pill lusion-pill-glass">
+        <span class="lusion-pill-text">LINKEDIN</span>
+        <span class="lusion-pill-circle" aria-hidden="true"><span class="lusion-pill-dot"></span><span class="lusion-pill-arrow">&#x2197;</span></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="lusion-hero-bottom">
+    <div class="scroll-cue lusion-scroll-cue">
+      <span>SCROLL TO EXPLORE</span>
+      <div class="line"></div>
+    </div>
+    <button type="button" class="hero-pulse-btn" id="heroPulseBtn" aria-label="Trigger 3D circuit signal pulse">&#x26A1; Signal Surge</button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     LUSION POLARITY SHIFT: LIGHT ALABASTER EDITORIAL & REEL
+     ═══════════════════════════════════════════ -->
+<div class="lusion-light-band">
+<section class="lusion-reel-section" id="reel">
+  <div class="lusion-reel-intro">
+    <div class="lusion-reel-col-title">
+      <div class="overline">01 &mdash; ENGINEERING IN MOTION</div>
+      <h2>Bold Ideas,<br>Brought to Life.<br><span class="lusion-accent-span">Real Hardware.</span></h2>
+    </div>
+    <div class="lusion-reel-col-copy">
+      <p>Combining embedded firmware, custom KiCad PCBs, 6-DOF VR motion engineering, and offline Edge AI &mdash; building physical systems that feel responsive, precise, and unforgettable.</p>
+      <div class="lusion-approach-row">
+        <a href="#playground" class="lusion-pill lusion-pill-dark" data-jump="#playground">
+          <span class="lusion-pill-text">ENTER 3D SANDBOX</span>
+          <span class="lusion-pill-circle" aria-hidden="true"><span class="lusion-pill-dot"></span><span class="lusion-pill-arrow">&rarr;</span></span>
+        </a>
+        <div class="lusion-reel-chapters" id="reelChapters" role="tablist" aria-label="Hardware reel chapters">
+          <button type="button" class="lusion-reel-tab active" data-reel-idx="0">01 / 6-DOF Car</button>
+          <button type="button" class="lusion-reel-tab" data-reel-idx="1">02 / Double Chair</button>
+          <button type="button" class="lusion-reel-tab" data-reel-idx="2">03 / PID Line Follower</button>
+          <button type="button" class="lusion-reel-tab" data-reel-idx="3">04 / SOTUMO YOLO</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lusion-reel-stage" id="reelStage">
+    <span class="lusion-cross tl">+</span>
+    <span class="lusion-cross tr">+</span>
+    <span class="lusion-cross bl">+</span>
+    <span class="lusion-cross br">+</span>
+    <video id="reelVideoPlayer" class="lusion-reel-video" autoplay muted loop playsinline preload="metadata" poster="./images/vr-mania/6dof-car-demo.jpg">
+      <source src="./videos/vr-mania-6dof-car.mp4" type="video/mp4">
+    </video>
+    <div class="lusion-reel-scrim"></div>
+    <div class="lusion-reel-hud-top">
+      <span class="lusion-reel-live"><i class="lusion-live-dot"></i> <span id="reelHudBadge">VR MANIA KUWAIT &bull; 6-DOF STEWART RIG</span></span>
+      <span class="lusion-reel-counter" id="reelCounter">01 / 04</span>
+    </div>
+    <div class="lusion-reel-hud-bottom">
+      <div class="lusion-reel-caption">
+        <h3 id="reelHudTitle">6-DOF Hydraulic Car Controller &amp; Diagnostics</h3>
+        <p id="reelHudSub">C# WinForms &bull; Three.js Stewart 3D &bull; STM32F407 PCB</p>
+      </div>
+      <div class="lusion-reel-actions">
+        <button type="button" class="lusion-pill lusion-pill-glass" id="reelPlayPauseBtn" aria-pressed="false">
+          <span class="lusion-pill-text" id="reelPlayPauseLabel">PAUSE</span>
+        </button>
+        <button type="button" class="lusion-pill lusion-pill-glass" id="reelMuteBtn" aria-pressed="false">
+          <span class="lusion-pill-text" id="reelMuteLabel">MUTED</span>
+        </button>
+        <button type="button" class="lusion-pill lusion-pill-primary" id="reelInspectBtn">
+          <span class="lusion-pill-text">PLAY &amp; INSPECT</span>
+          <span class="lusion-pill-circle" aria-hidden="true"><span class="lusion-pill-dot"></span><span class="lusion-pill-arrow">&rarr;</span></span>
+        </button>
+      </div>
+    </div>
+    <div class="lusion-reel-scrubber" id="reelScrubber" role="slider" aria-label="Showreel video progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+      <div class="lusion-reel-progress" id="reelProgressFill"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     STATS BAR
+     ═══════════════════════════════════════════ -->
+<section class="stats-bar lusion-stats-light" id="stats">
+  <div class="stat">
+    <div class="stat-number" data-count="95" data-suffix="%">0</div>
+    <div class="stat-label">YOLO Orchard Accuracy</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number" data-count="93" data-suffix="%">0</div>
+    <div class="stat-label">Smart Glasses Voice AI</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number" data-count="2" data-suffix="x">0</div>
+    <div class="stat-label">2nd Prize (WolfBot &amp; SquidBots)</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number" data-count="29" data-suffix="+">0</div>
+    <div class="stat-label">GitHub Repositories</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number" data-count="8" data-suffix="+">0</div>
+    <div class="stat-label">MCUs, SoCs &amp; FPGAs</div>
+  </div>
+  <div class="stat">
+    <div class="stat-number" data-count="3" data-suffix="">0</div>
+    <div class="stat-label">Languages (AR &bull; EN &bull; FR)</div>
+  </div>
+</section>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     LUSION GIANT VELOCITY MARQUEE MANIFESTO
+     ═══════════════════════════════════════════ -->
+<section class="lusion-vision-band" id="vision">
+  <div class="lusion-marquee-row">
+    <div class="lusion-marquee-track lusion-marquee-left">
+      <span>BEYOND SCHEMATICS</span><i>+</i><span>WITHIN REACH</span><i>+</i>
+      <span>BEYOND SCHEMATICS</span><i>+</i><span>WITHIN REACH</span><i>+</i>
+    </div>
+  </div>
+  <div class="lusion-marquee-row lusion-marquee-outline">
+    <div class="lusion-marquee-track lusion-marquee-right">
+      <span>6-DOF MOTION</span><i>&bull;</i><span>EMBEDDED SYSTEMS</span><i>&bull;</i><span>EDGE AI VISION</span><i>&bull;</i><span>VR MANIA KUWAIT</span><i>&bull;</i>
+      <span>6-DOF MOTION</span><i>&bull;</i><span>EMBEDDED SYSTEMS</span><i>&bull;</i><span>EDGE AI VISION</span><i>&bull;</i><span>VR MANIA KUWAIT</span><i>&bull;</i>
+    </div>
+  </div>
+  <div class="lusion-vision-caption">
+    <p>Where creative direction, physical electronics, and real-time software converge into experiences built for real-world impact.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ECOSYSTEM & PLATFORMS MARQUEE
+     ═══════════════════════════════════════════ -->
+<section class="clients-section" id="clients">
+  <div class="section-header">
+    <div class="overline">HARDWARE, VISION &amp; ROBOTICS STACK</div>
+    <h2>Platforms &amp; Repositories</h2>
+    <p style="color:#c0c7d4;font-size:17px;line-height:1.8;max-width:820px">Spanning <strong>29+ public GitHub projects</strong> and hands-on laboratory builds at <strong>FSM Robotech</strong> &mdash; combining microcontroller hardware (ESP32, Arduino, rotary encoders, PWM drivers), real-time computer vision (YOLOv8, OpenCV, CVZone, MediaPipe), assistive mechatronics, and interactive 3D web experiences.</p>
+  </div>
+
+  <!-- Modules pills slider -->
+  <div class="isotope-slider-wrap" role="region" aria-label="Hardware and AI modules — auto-scrolling showcase" tabindex="0">
+    <div class="isotope-slider">
+      <div class="isotope-pill"><span>NEDBOT</span><span class="iso-use">Final Year Robotics Platform</span></div>
+      <div class="isotope-pill"><span>TitanTech</span><span class="iso-use">Assistive Wearable for Visually Impaired</span></div>
+      <div class="isotope-pill"><span>ESP-WROOM-32</span><span class="iso-use">WiFi Web Server &amp; GPIO Control</span></div>
+      <div class="isotope-pill"><span>Arduino UNO/Nano</span><span class="iso-use">Real-Time PWM, Serial &amp; Sensors</span></div>
+      <div class="isotope-pill"><span>YOLOv8</span><span class="iso-use">Object, Crop &amp; Traffic Detection</span></div>
+      <div class="isotope-pill"><span>OpenCV</span><span class="iso-use">Real-Time Vision Pipelines</span></div>
+      <div class="isotope-pill"><span>CVZone</span><span class="iso-use">Hand &amp; Face Tracking Bridge</span></div>
+      <div class="isotope-pill"><span>MediaPipe</span><span class="iso-use">Gesture Brightness &amp; Finger RGB</span></div>
+      <div class="isotope-pill"><span>Raspberry Pi 5</span><span class="iso-use">NedBot PFE Edge Host</span></div>
+      <div class="isotope-pill"><span>STM32 / CubeMX</span><span class="iso-use">ARM Firmware &amp; HAL</span></div>
+      <div class="isotope-pill"><span>ESP32</span><span class="iso-use">WiFi Web Server &amp; IoT Nodes</span></div>
+      <div class="isotope-pill"><span>FPGA &amp; VHDL</span><span class="iso-use">Digital Logic Synthesis</span></div>
+      <div class="isotope-pill"><span>Arduino UNO</span><span class="iso-use">UART Actuators, PWM &amp; PID</span></div>
+      <div class="isotope-pill"><span>ROS 2 + Gazebo</span><span class="iso-use">Robot Modeling &amp; Sim</span></div>
+      <div class="isotope-pill"><span>YOLOv8 + EasyOCR</span><span class="iso-use">95% SOTUMO &amp; 93% Glasses</span></div>
+      <div class="isotope-pill"><span>MediaPipe + KNN</span><span class="iso-use">Offline ASD Emotion AI</span></div>
+      <div class="isotope-pill"><span>SolidWorks + KiCad</span><span class="iso-use">3D CAD &amp; Custom PCBs</span></div>
+      <div class="isotope-pill"><span>Flask + Twilio API</span><span class="iso-use">Therapist Dashboard &amp; Alerts</span></div>
+      <div class="isotope-pill"><span>UART / I&sup2;C / SPI</span><span class="iso-use">Deterministic Hardware Buses</span></div>
+      <div class="isotope-pill"><span>MQTT + Firebase</span><span class="iso-use">Telemetry &amp; Cloud Sync</span></div>
+      <div class="isotope-pill"><span>C / C++ / Python</span><span class="iso-use">Core Firmware &amp; Edge AI</span></div>
+      <div class="isotope-pill"><span>Git / Jira / Notion</span><span class="iso-use">Agile Collaboration Stack</span></div>
+      <!-- Duplicate for seamless loop -->
+      <div class="isotope-pill"><span>Raspberry Pi 5</span><span class="iso-use">NedBot PFE Edge Host</span></div>
+      <div class="isotope-pill"><span>STM32 / CubeMX</span><span class="iso-use">ARM Firmware &amp; HAL</span></div>
+      <div class="isotope-pill"><span>ESP32</span><span class="iso-use">WiFi Web Server &amp; IoT Nodes</span></div>
+      <div class="isotope-pill"><span>FPGA &amp; VHDL</span><span class="iso-use">Digital Logic Synthesis</span></div>
+      <div class="isotope-pill"><span>Arduino UNO</span><span class="iso-use">UART Actuators, PWM &amp; PID</span></div>
+      <div class="isotope-pill"><span>ROS 2 + Gazebo</span><span class="iso-use">Robot Modeling &amp; Sim</span></div>
+      <div class="isotope-pill"><span>YOLOv8 + EasyOCR</span><span class="iso-use">95% SOTUMO &amp; 93% Glasses</span></div>
+      <div class="isotope-pill"><span>MediaPipe + KNN</span><span class="iso-use">Offline ASD Emotion AI</span></div>
+      <div class="isotope-pill"><span>SolidWorks + KiCad</span><span class="iso-use">3D CAD &amp; Custom PCBs</span></div>
+      <div class="isotope-pill"><span>Flask + Twilio API</span><span class="iso-use">Therapist Dashboard &amp; Alerts</span></div>
+      <div class="isotope-pill"><span>UART / I&sup2;C / SPI</span><span class="iso-use">Deterministic Hardware Buses</span></div>
+      <div class="isotope-pill"><span>MQTT + Firebase</span><span class="iso-use">Telemetry &amp; Cloud Sync</span></div>
+      <div class="isotope-pill"><span>C / C++ / Python</span><span class="iso-use">Core Firmware &amp; Edge AI</span></div>
+      <div class="isotope-pill"><span>Git / Jira / Notion</span><span class="iso-use">Agile Collaboration Stack</span></div>
+    </div>
+  </div>
+
+  <!-- Featured builds & domains marquee -->
+  <div class="clients-marquee-wrap">
+    <div class="clients-marquee" id="clientsMarquee">
+      <div class="client-chip tier-1"><div class="client-tier">AVENUES MALL, KUWAIT</div><span class="client-name">Vr Mania Tech</span></div>
+      <div class="client-chip tier-1"><div class="client-tier">PFE GRADUATION 2026</div><span class="client-name">NedBot (ASD)</span></div>
+      <div class="client-chip tier-1"><div class="client-tier">SUMMER INTERNSHIP</div><span class="client-name">SOTUMO AI</span></div>
+      <div class="client-chip tier-1"><div class="client-tier">2ND PRIZE 2026</div><span class="client-name">WolfBot 2.0</span></div>
+      <div class="client-chip tier-1"><div class="client-tier">2ND PRIZE 2026</div><span class="client-name">SquidBots 5.0</span></div>
+      <div class="client-chip"><div class="client-tier">ASSISTIVE AI 93%</div><span class="client-name">Smart Glasses</span></div>
+      <div class="client-chip"><div class="client-tier">12-IR + ENCODERS</div><span class="client-name">PID Line Follower</span></div>
+      <div class="client-chip"><div class="client-tier">SIMULATION 2024</div><span class="client-name">ROS 2 &amp; Gazebo</span></div>
+      <div class="client-chip"><div class="client-tier">TRAINER 2024–2026</div><span class="client-name">Robotech FSM</span></div>
+      <div class="client-chip"><div class="client-tier">BACHELOR'S 2023–2026</div><span class="client-name">Embedded Systems</span></div>
+      <div class="client-chip"><div class="client-tier">YOLOV8 VISION</div><span class="client-name">Traffic Density</span></div>
+      <div class="client-chip"><div class="client-tier">DIGITAL LOGIC</div><span class="client-name">VHDL &amp; FPGA</span></div>
+      <!-- Duplicate 2x for seamless loop -->
+      <div class="client-chip tier-1"><div class="client-tier">AVENUES MALL, KUWAIT</div><span class="client-name">Vr Mania Tech</span></div>
+      <div class="client-chip tier-1"><div class="client-tier">PFE GRADUATION 2026</div><span class="client-name">NedBot (ASD)</span></div>
+      <div class="client-chip tier-1"><div class="client-tier">SUMMER INTERNSHIP</div><span class="client-name">SOTUMO AI</span></div>
+      <div class="client-chip tier-1"><div class="client-tier">2ND PRIZE 2026</div><span class="client-name">WolfBot 2.0</span></div>
+      <div class="client-chip tier-1"><div class="client-tier">2ND PRIZE 2026</div><span class="client-name">SquidBots 5.0</span></div>
+      <div class="client-chip"><div class="client-tier">ASSISTIVE AI 93%</div><span class="client-name">Smart Glasses</span></div>
+      <div class="client-chip"><div class="client-tier">12-IR + ENCODERS</div><span class="client-name">PID Line Follower</span></div>
+      <div class="client-chip"><div class="client-tier">SIMULATION 2024</div><span class="client-name">ROS 2 &amp; Gazebo</span></div>
+      <div class="client-chip"><div class="client-tier">TRAINER 2024–2026</div><span class="client-name">Robotech FSM</span></div>
+      <div class="client-chip"><div class="client-tier">BACHELOR'S 2023–2026</div><span class="client-name">Embedded Systems</span></div>
+      <div class="client-chip"><div class="client-tier">YOLOV8 VISION</div><span class="client-name">Traffic Density</span></div>
+      <div class="client-chip"><div class="client-tier">DIGITAL LOGIC</div><span class="client-name">VHDL &amp; FPGA</span></div>
+    </div>
+  </div>
+
+  <!-- Nav arrows -->
+  <div class="clients-nav-row">
+    <button class="clients-nav-btn" id="clientsPrev" aria-label="Previous">&#10094;</button>
+    <span class="clients-nav-label">12 Featured &middot; 29+ Repositories</span>
+    <button class="clients-nav-btn" id="clientsNext" aria-label="Next">&#10095;</button>
+  </div>
+
+  <div class="clients-footer">
+    Open-source portfolio spanning <strong>29+ GitHub repositories</strong> under <a href="https://github.com/NEDEER" target="_blank" rel="noopener noreferrer" style="color:#4fc3f7">github.com/NEDEER</a> &mdash; combining physical microcontroller circuits, closed-loop encoder motion, <strong>OpenCV / YOLOv8</strong> inference pipelines, and robotics engineering developed with <strong>FSM Robotech</strong> in Monastir.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FEATURED WORK (Lusion 2-Col Staggered Grid + Filters)
+     ═══════════════════════════════════════════ -->
+<section class="projects-section lusion-work-section" id="projects">
+  <div class="section-header pg-section-head lusion-work-head">
+    <div>
+      <div class="overline">02 &mdash; SELECTED WORK &amp; ARCHIVE</div>
+      <h2 class="pg-underline-title">Featured Work</h2>
+    </div>
+    <p>Filter custom PCBs, 6-DOF VR hardware, robotics, and Edge AI builds &mdash; click any showcase frame to inspect live demo videos, schematics, or interactive 3D CAD models.</p>
+  </div>
+
+  <div class="pg-filter-toolbar">
+    <div class="project-filters pg-centered-filters" id="projectFilters" role="tablist" aria-label="Project categories"></div>
+    <div class="pg-search-wrap">
+      <span class="pg-search-icon" aria-hidden="true">&#x1F50D;</span>
+      <input type="search" id="projectSearchInput" class="pg-search-input" placeholder="Filter by MCU, sensor, AI, project..." aria-label="Search projects by keyword">
+      <button type="button" class="pg-search-clear" id="projectSearchClear" aria-label="Clear search" hidden>&times;</button>
+    </div>
+  </div>
+
+  <div class="pg-work-grid lusion-work-grid" id="projectsGrid">
+    <!-- 2-column Lusion-style staggered visual showcase rendered dynamically -->
+  </div>
+
+  <div class="pg-expand-wrap" id="projectsExpandWrap">
+    <button type="button" class="lusion-pill lusion-pill-glass" id="toggleAllProjectsBtn">Show All Projects (29)</button>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     PINNED 3D JOURNEY PORTAL (scroll-driven 4-stage career journey)
+     ═══════════════════════════════════════════ -->
+<section class="lusion-tunnel-section" id="tunnel">
+  <div class="lusion-tunnel-pin" id="tunnelPin">
+    <canvas id="tunnelCanvas" aria-hidden="true"></canvas>
+    <span class="lusion-cross tl">+</span>
+    <span class="lusion-cross tr">+</span>
+    <span class="lusion-cross bl">+</span>
+    <span class="lusion-cross br">+</span>
+
+    <div class="lusion-tunnel-hud">
+      <div class="lusion-tunnel-overline">04 &mdash; THE JOURNEY &bull; TUNISIA &rarr; KUWAIT</div>
+      <div class="lusion-tunnel-depth">
+        <span>JOURNEY PROGRESS</span>
+        <strong id="tunnelDepthVal">000%</strong>
+      </div>
+    </div>
+
+    <div class="tunnel-journey-steps" id="tunnelJourneySteps" aria-hidden="true"></div>
+
+    <div class="lusion-tunnel-stages" id="tunnelJourneyStages"></div>
+
+    <div class="tunnel-ghost-year" id="tunnelGhostYear" aria-hidden="true">2023</div>
+
+    <div class="lusion-tunnel-scroll-cue">SCROLL TO TRAVEL THROUGH MY JOURNEY &darr;</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     LUSION INTERACTIVE 3D PHYSICS PLAYGROUND ("BALL SMASHER")
+     ═══════════════════════════════════════════ -->
+<section class="lusion-playground-section" id="playground">
+  <div class="lusion-playground-head">
+    <div>
+      <div class="overline">03 &mdash; INTERACTIVE R&amp;D LABS</div>
+      <h2>Meet 3D Me<br><span class="lusion-accent-span">My Interactive Digital Twin</span></h2>
+    </div>
+    <div class="lusion-playground-copy">
+      <p>A real-time Three.js 3D model of me that follows your cursor, blinks, waves, and reacts while axial resistors, electrolytic capacitors, TO-220 transistors, 1N4007 diodes, 5mm LEDs, STM32 QFP chips, and copper inductors orbit around.</p>
+      <div class="lusion-physics-controls">
+        <div class="lusion-physics-modes" id="physicsModeTabs" role="group" aria-label="Physics force modes">
+          <button type="button" class="lusion-mode-btn is-active" data-phys-mode="smasher">SWARM</button>
+          <button type="button" class="lusion-mode-btn" data-phys-mode="magnet">MAGNET</button>
+          <button type="button" class="lusion-mode-btn" data-phys-mode="vortex">VORTEX</button>
+          <button type="button" class="lusion-mode-btn" data-phys-mode="zerog">ZERO-G</button>
+        </div>
+        <div class="lusion-physics-modes lusion-robot-moods" id="robotMoodTabs" role="group" aria-label="Robot behavior modes">
+          <button type="button" class="lusion-mode-btn is-active" data-robot-mood="track">TRACK</button>
+          <button type="button" class="lusion-mode-btn" data-robot-mood="happy">HAPPY</button>
+          <button type="button" class="lusion-mode-btn" data-robot-mood="scan">SCAN</button>
+          <button type="button" class="lusion-mode-btn" data-robot-mood="wave">WAVE</button>
+          <button type="button" class="lusion-mode-btn" data-robot-mood="overdrive">OVERDRIVE</button>
+        </div>
+        <button type="button" class="lusion-mode-btn lusion-mat-btn" id="physicsMatToggle" aria-pressed="false">WIREFRAME MESH</button>
+        <button type="button" class="lusion-pill lusion-pill-primary" id="physicsBurstBtn">
+          <span class="lusion-pill-text">PULSE SHOCKWAVE</span>
+          <span class="lusion-pill-circle" aria-hidden="true"><span class="lusion-pill-dot"></span><span class="lusion-pill-arrow">&#x26A1;</span></span>
+        </button>
+      </div>
+      <div class="lusion-physics-modes lusion-comp-filter-bar" id="compFilterTabs" role="group" aria-label="Spotlight electronic component type">
+        <button type="button" class="lusion-mode-btn is-active" data-comp-filter="-1">ALL PARTS</button>
+        <button type="button" class="lusion-mode-btn" data-comp-filter="0">RESISTOR</button>
+        <button type="button" class="lusion-mode-btn" data-comp-filter="1">CAPACITOR</button>
+        <button type="button" class="lusion-mode-btn" data-comp-filter="2">TRANSISTOR</button>
+        <button type="button" class="lusion-mode-btn" data-comp-filter="3">DIODE</button>
+        <button type="button" class="lusion-mode-btn" data-comp-filter="4">STM32 IC</button>
+        <button type="button" class="lusion-mode-btn" data-comp-filter="5">LED</button>
+        <button type="button" class="lusion-mode-btn" data-comp-filter="6">INDUCTOR</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lusion-physics-stage" id="physicsPlaygroundStage">
+    <span class="lusion-cross tl">+</span>
+    <span class="lusion-cross tr">+</span>
+    <span class="lusion-cross bl">+</span>
+    <span class="lusion-cross br">+</span>
+    <div class="lusion-robot-hud tl-hud" id="robotTelemetryReadout">YAW +00&deg; &bull; PITCH +00&deg; &bull; 35 PARTS</div>
+    <div class="lusion-robot-hud tr-hud" id="robotSpeechPill">ONLINE // TRACKING</div>
+    <canvas id="physicsCanvas" aria-label="Interactive 3D character model of Mejri Neder with orbiting electronic components"></canvas>
+    <div class="lusion-physics-hint">MOVE CURSOR &bull; WASD / ARROWS MOVE &bull; SPACE PULSE &bull; CLICK ME TO WAVE</div>
+  </div>
+
+  <!-- Live Embedded Electronics & 6-DOF Kinematics Workbench -->
+  <div class="elec-workbench-wrap" id="workbench">
+    <div class="wb-head">
+      <div>
+        <div class="wb-kicker">HARDWARE BENCH SIMULATOR &bull; REAL-TIME ELECTRONICS</div>
+        <h3>Interactive Electronics &amp; Kinematics Workbench</h3>
+      </div>
+      <div class="lusion-physics-modes wb-tabs" role="tablist" aria-label="Hardware workbench simulators">
+        <button type="button" class="lusion-mode-btn is-active" data-wb-tab="resistor" role="tab" aria-selected="true">RESISTOR DECODER</button>
+        <button type="button" class="lusion-mode-btn" data-wb-tab="pwm" role="tab" aria-selected="false">PWM OSCILLOSCOPE</button>
+        <button type="button" class="lusion-mode-btn" data-wb-tab="stewart" role="tab" aria-selected="false">6-DOF STEWART SIM</button>
+      </div>
+    </div>
+
+    <!-- Panel 1: 4-Band Resistor Color-Code Decoder -->
+    <div class="wb-panel is-active" data-wb-panel="resistor">
+      <div class="wb-res-stage">
+        <svg viewBox="0 0 360 90" class="wb-res-svg" aria-label="4-band axial resistor diagram">
+          <line x1="16" y1="45" x2="88" y2="45" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+          <line x1="272" y1="45" x2="344" y2="45" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+          <rect x="82" y="18" width="44" height="54" rx="12" fill="#d8c39b" stroke="#94a3b8" stroke-width="1"/>
+          <rect x="234" y="18" width="44" height="54" rx="12" fill="#d8c39b" stroke="#94a3b8" stroke-width="1"/>
+          <rect x="116" y="23" width="128" height="44" rx="4" fill="#d8c39b"/>
+          <rect id="wbSvgBand1" x="128" y="23" width="14" height="44" fill="#78350f"/>
+          <rect id="wbSvgBand2" x="158" y="23" width="14" height="44" fill="#1e293b"/>
+          <rect id="wbSvgBand3" x="188" y="23" width="14" height="44" fill="#ea580c"/>
+          <rect id="wbSvgBand4" x="218" y="23" width="14" height="44" fill="#d97706"/>
+        </svg>
+        <div class="wb-readout-row">
+          <div class="wb-big-val" id="wbResOhms">10 k&Omega; &plusmn;5%</div>
+          <div class="wb-sub-val" id="wbResCurrent">0.3 mA @ 5V LED</div>
+        </div>
+      </div>
+      <div class="wb-controls-grid">
+        <label class="wb-field"><span>BAND 1</span><select id="wbResBand1"></select></label>
+        <label class="wb-field"><span>BAND 2</span><select id="wbResBand2"></select></label>
+        <label class="wb-field"><span>MULTIPLIER</span><select id="wbResMult"></select></label>
+        <label class="wb-field"><span>TOLERANCE</span><select id="wbResTol"></select></label>
+      </div>
+    </div>
+
+    <!-- Panel 2: STM32 / Arduino PWM + RC Low-Pass Filter Scope -->
+    <div class="wb-panel" data-wb-panel="pwm">
+      <div class="wb-scope-grid">
+        <div class="wb-canvas-box">
+          <div class="wb-canvas-legend">
+            <span class="leg-blue">PWM DIGITAL</span>
+            <span class="leg-cyan">RC FILTERED AVG</span>
+            <span id="wbPwmVoltVal">1.82V AVG</span>
+            <i class="wb-led-dot" id="wbPwmLedGlow" title="Simulated PWM LED Brightness"></i>
+          </div>
+          <canvas id="wbPwmCanvas" aria-label="Live STM32 PWM oscilloscope"></canvas>
+        </div>
+        <div class="wb-sliders-col">
+          <label class="wb-slider-field">
+            <span>DUTY CYCLE <strong id="wbPwmDutyVal">55%</strong></span>
+            <input type="range" id="wbPwmDuty" min="5" max="95" value="55">
+          </label>
+          <label class="wb-slider-field">
+            <span>TIMER FREQ <strong id="wbPwmFreqVal">180 Hz</strong></span>
+            <input type="range" id="wbPwmFreq" min="50" max="1000" step="10" value="180">
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel 3: 6-DOF Stewart Hexapod Kinematics & UDP Hex Simulator -->
+    <div class="wb-panel" data-wb-panel="stewart">
+      <div class="wb-scope-grid">
+        <div class="wb-canvas-box">
+          <div class="wb-canvas-legend">
+            <span class="leg-blue">STEWART 6-DOF RIG</span>
+            <code class="wb-udp-hex" id="wbUdpHex">UDP:192.168.1.40:7408 [55 AA BB 7F 7F 7F 00 C8]</code>
+          </div>
+          <canvas id="wb6DofCanvas" aria-label="Interactive 6-DOF Stewart platform kinematics"></canvas>
+          <div class="wb-act-strokes" id="wbActStrokes"></div>
+        </div>
+        <div class="wb-sliders-col">
+          <label class="wb-slider-field"><span>PITCH (&deg;)</span><input type="range" id="wbPitch" min="-15" max="15" step="0.5" value="0"></label>
+          <label class="wb-slider-field"><span>ROLL (&deg;)</span><input type="range" id="wbRoll" min="-15" max="15" step="0.5" value="0"></label>
+          <label class="wb-slider-field"><span>HEAVE (mm)</span><input type="range" id="wbHeave" min="-30" max="30" step="1" value="0"></label>
+          <div class="wb-btn-row">
+            <button type="button" class="lusion-mode-btn" id="wb6DofSineBtn">AUTO SINE WAVE</button>
+            <button type="button" class="lusion-mode-btn" id="wb6DofZeroBtn">E-STOP / ZERO</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lusion-continue-ticker" aria-hidden="true">
+    <div class="lusion-continue-track">
+      <span>CONTINUE TO SCROLL</span><i>&darr;</i><span>CONTINUE TO SCROLL</span><i>&darr;</i><span>CONTINUE TO SCROLL</span><i>&darr;</i>
+      <span>CONTINUE TO SCROLL</span><i>&darr;</i><span>CONTINUE TO SCROLL</span><i>&darr;</i><span>CONTINUE TO SCROLL</span><i>&darr;</i>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SKILLS (programmergaurav Giant Icon Superpowers)
+     ═══════════════════════════════════════════ -->
+<section class="skills-section" id="skills">
+  <div class="section-header pg-section-head">
+    <div class="overline">Technical Arsenal</div>
+    <h2 class="pg-underline-title">My Superpowers</h2>
+    <p style="margin:0 auto">Firmware, embedded microcontrollers, digital HDL, 3D CAD, robotics simulation, and Edge AI stacks.</p>
+    <div class="pg-skills-controls">
+      <button type="button" class="clients-nav-btn" id="skillsPrev" aria-label="Previous skills">&#10094;</button>
+      <button type="button" class="cv-btn-outline" id="toggleSkillsGridBtn" style="padding:8px 18px;font-size:10px">Show All Grid (31)</button>
+      <button type="button" class="clients-nav-btn" id="skillsNext" aria-label="Next skills">&#10095;</button>
+    </div>
+  </div>
+  <div class="pg-skills-carousel-wrap" id="skillsCarouselWrap">
+    <div class="pg-skills-track" id="skillsTrack">
+      <!-- Auto-scrolling giant icon tiles rendered dynamically -->
+    </div>
+  </div>
+  <div class="pg-skills-grid-all is-filtered-out" id="skillsExpandedGrid">
+    <!-- Full grid icon wall toggled via button -->
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CURRICULUM VITAE & ENGINEERING DOSSIER
+     ═══════════════════════════════════════════ -->
+<section class="cv-section" id="cv">
+  <div class="section-header">
+    <div class="overline">Curriculum Vitae</div>
+    <h2>Resume &amp; Achievements</h2>
+    <p>Complete academic background, Kuwait &amp; Tunisia engineering experience, robotics honors, languages, and interactive printable CV sheet.</p>
+  </div>
+  <div class="cv-dossier-wrap" id="cvDossierWrap">
+    <!-- CV Dossier rendered dynamically from src/data/portfolioData.js -->
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     CORE COMPETENCIES & CREDENTIALS
+     ═══════════════════════════════════════════ -->
+<section class="certs-section" id="certs">
+  <div class="section-header">
+    <div class="overline">Credentials &amp; Highlights</div>
+    <h2>Honors &amp; Qualifications</h2>
+  </div>
+  <div class="certs-grid" id="certsGrid">
+    <!-- Focus cards rendered dynamically -->
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     LUSION EDITORIAL CONTACT FINALE & FOOTER (Light Alabaster Polarity)
+     ═══════════════════════════════════════════ -->
+<div class="lusion-light-band lusion-finale-band">
+<section class="contact-section lusion-contact-finale" id="contact">
+  <div class="lusion-contact-grid">
+    <div class="lusion-contact-left">
+      <div class="overline" style="color:#254edb">IS YOUR NEXT SYSTEM READY TO GO LIVE?</div>
+      <h2>Let's work<br>together!</h2>
+      <p>Embedded Systems &amp; IoT Graduate &mdash; Electronics Technician &amp; VR Systems Engineer at Vr Mania (Avenues Mall, Kuwait) and Technical Trainer with Robotech Club FSM.</p>
+      <div class="lusion-contact-pills">
+        <a href="mailto:mejrynder@gmail.com" class="lusion-pill lusion-pill-primary">
+          <span class="lusion-pill-text">MEJRYNDER@GMAIL.COM</span>
+          <span class="lusion-pill-circle" aria-hidden="true"><span class="lusion-pill-dot"></span><span class="lusion-pill-arrow">&rarr;</span></span>
+        </a>
+        <a href="tel:+96551720937" class="lusion-pill lusion-pill-dark">
+          <span class="lusion-pill-text">+965 517 20937</span>
+          <span class="lusion-pill-circle" aria-hidden="true"><span class="lusion-pill-dot"></span><span class="lusion-pill-arrow">&rarr;</span></span>
+        </a>
+        <button type="button" class="lusion-pill lusion-pill-dark lusion-copy-btn" data-copy="mejrynder@gmail.com">
+          <span class="lusion-pill-text">COPY EMAIL</span>
+        </button>
+        <button type="button" class="lusion-pill lusion-pill-dark lusion-copy-btn" data-copy="+965 517 20937">
+          <span class="lusion-pill-text">COPY PHONE</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="lusion-contact-right">
+      <div class="lusion-finale-card">
+        <div class="lusion-menu-kicker" style="color:#254edb">STATION TELEMETRY</div>
+        <div class="lusion-clock-row">
+          <span>AVENUES MALL, KUWAIT</span>
+          <strong id="kuwaitClock">00:00 GMT+3</strong>
+        </div>
+        <div class="lusion-finale-links">
+          <a href="https://www.linkedin.com/in/mejri-neder-321a402a2/" target="_blank" rel="noopener noreferrer">LinkedIn / MEJRI NEDER <span>&#x2197;</span></a>
+          <a href="https://github.com/NEDEER" target="_blank" rel="noopener noreferrer">GitHub / NEDEER (29+ Repos) <span>&#x2197;</span></a>
+          <a href="#cv" data-jump="#cv">Official Curriculum Vitae <span>&rarr;</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer class="lusion-footer lusion-light-band">
+  <div class="lusion-footer-bar">
+    <span>&copy; 2026 MEJRI NEDER &mdash; EMBEDDED SYSTEMS, ROBOTICS &amp; EDGE AI</span>
+    <button type="button" class="lusion-pill lusion-pill-dark" id="backToTopBtn">
+      <span class="lusion-pill-text">BACK TO TOP</span>
+      <span class="lusion-pill-circle" aria-hidden="true"><span class="lusion-pill-dot"></span><span class="lusion-pill-arrow">&uarr;</span></span>
+    </button>
+  </div>
+</footer>
+
+<!-- Edit Mode UI -->
+<button class="edit-toggle" id="editToggle" title="Toggle Edit Mode (Ctrl+E)">&#x270F;</button>
+<div class="edit-bar" id="editBar">
+  <button class="edit-btn" id="btnAddProject">+ Add Project</button>
+  <button class="edit-btn" id="btnExportData">Export Data</button>
+  <button class="edit-btn" id="btnImportData">Import Data</button>
+</div>
+<input type="file" id="importFile" accept=".json" style="display:none">
+
+<!-- Project Details Inspection Modal -->
+<div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-label="Project details">
+  <div class="project-modal-sheet">
+    <div class="project-modal-top">
+      <div class="pm-badge-row">
+        <span class="project-category" id="pmCategory" style="margin-bottom:0"></span>
+        <span class="pm-media-badge" id="pmMediaBadge"></span>
+      </div>
+      <div class="pm-nav-group">
+        <button type="button" class="cv-btn-outline pm-nav-btn" id="pmPrevBtn" title="Previous project (Left Arrow)">&larr; Prev</button>
+        <button type="button" class="cv-btn-outline pm-nav-btn" id="pmNextBtn" title="Next project (Right Arrow)">Next &rarr;</button>
+        <button type="button" class="cv-btn-outline" id="pmCloseBtn" style="padding:7px 14px;border-color:rgba(255,255,255,0.22);color:#e2e8f0">&times; Close</button>
+      </div>
+    </div>
+    <h3 class="project-modal-title" id="pmTitle"></h3>
+    <p class="project-modal-subtitle" id="pmSubtitle"></p>
+
+    <div class="pm-section-label">Demo Video / GIF &amp; Visuals</div>
+    <div class="project-modal-media" id="pmMediaWrap"></div>
+    <div class="project-modal-thumbs" id="pmThumbs"></div>
+    <div class="pm-media-status" id="pmMediaStatus"></div>
+    <input type="file" id="pmLocalMediaInput" accept="video/*,image/gif,image/*" style="display:none">
+
+    <div class="pm-section-label" style="margin-top:22px">Description &amp; Architecture</div>
+    <div class="pm-desc" id="pmDesc"></div>
+
+    <div class="pm-section-label" style="margin-top:20px">Skills &amp; Technologies Used</div>
+    <div class="pm-skills-grid" id="pmTags"></div>
+
+    <div class="project-links" id="pmLinks"></div>
+  </div>
+</div>
+
+<!-- Full Interactive / Printable CV Modal -->
+<div class="cv-modal" id="cvModal" role="dialog" aria-modal="true" aria-label="Curriculum Vitae">
+  <div class="cv-sheet">
+    <div class="cv-sheet-toolbar">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:2px;color:#64a2d2;text-transform:uppercase">Curriculum Vitae &mdash; Mejri Neder</span>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button type="button" class="cv-btn-outline" id="printCvModalBtn">Print / Save PDF</button>
+        <button type="button" class="cv-btn-outline" id="closeCvModalBtn" style="border-color:rgba(255,255,255,0.22);color:#e2e8f0">&times; Close</button>
+      </div>
+    </div>
+    <div id="cvSheetBody"></div>
+  </div>
+</div>
+
+<!-- Lightbox Modal -->
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Media viewer">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+  <button class="lightbox-fullscreen" id="lightboxFullscreen" aria-label="Fullscreen">&#x26F6; FULLSCREEN</button>
+  <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous">&#10094;</button>
+  <button class="lightbox-nav next" id="lightboxNext" aria-label="Next">&#10095;</button>
+  <div class="lightbox-content" id="lightboxContent"></div>
+  <div class="lightbox-counter" id="lightboxCounter"></div>
+</div>
+
+<!-- Global System Toast HUD -->
+<div class="lusion-toast" id="lusionToast" role="status" aria-live="polite"></div>
+
+<!-- Engineering Command Terminal (Ctrl+K) -->
+<div class="cmd-palette-modal" id="cmdPaletteModal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Engineering Command Terminal" data-lenis-prevent>
+  <div class="cmd-palette-sheet">
+    <div class="cmd-palette-head">
+      <span class="cmd-prompt">&gt;_</span>
+      <input type="text" id="cmdPaletteInput" class="cmd-palette-input" placeholder="Search 29 projects, chapters, or run commands (wave, magnet, overdrive, boot)..." autocomplete="off" spellcheck="false">
+      <button type="button" class="cmd-esc-btn" id="cmdPaletteClose" aria-label="Close terminal">ESC</button>
+    </div>
+    <div class="cmd-palette-results" id="cmdPaletteResults" data-lenis-prevent></div>
+    <div class="cmd-palette-foot">
+      <span>&#x2191;&#x2193; Navigate</span>
+      <span>&#x21B5; Execute / Open</span>
+      <span>Ctrl + K Toggle</span>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
