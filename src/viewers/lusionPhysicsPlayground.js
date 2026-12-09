@@ -1441,8 +1441,13 @@ export function initLusionPhysicsPlayground() {
   function resize() {
     const w = container.clientWidth || 800;
     const h = container.clientHeight || 460;
+    const aspect = w / Math.max(1, h);
     renderer.setSize(w, h, false);
-    camera.aspect = w / h;
+    camera.aspect = aspect;
+    camera.position.z =
+      aspect < 1.15
+        ? THREE.MathUtils.clamp(16.2 / Math.max(0.68, aspect), 15.2, 23.5)
+        : 14.5;
     camera.updateProjectionMatrix();
   }
   window.addEventListener('resize', resize);
@@ -1457,7 +1462,7 @@ export function initLusionPhysicsPlayground() {
     const dt = Math.min(clock.getDelta(), 0.04);
     const t = clock.elapsedTime;
     const nowMs = performance.now();
-    const boundX = Math.max(4.5, Math.tan(THREE.MathUtils.degToRad(21)) * camera.position.z * camera.aspect - 0.6);
+    const boundX = Math.max(3.8, Math.tan(THREE.MathUtils.degToRad(21)) * camera.position.z * camera.aspect - 0.6);
     const boundY = Math.max(2.6, Math.tan(THREE.MathUtils.degToRad(21)) * camera.position.z - 0.5);
 
     const dvx = ptrWorldX - prevPtrX;

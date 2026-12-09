@@ -126,10 +126,11 @@ export function setupPCB3DExplodedView() {
     scrollTrigger: {
       trigger: section,
       start: 'top top',
-      end: '+=500%',
+      end: () => (window.innerWidth < 768 ? '+=340%' : '+=500%'),
       scrub: 0.5,
       pin,
       anticipatePin: 1,
+      invalidateOnRefresh: true,
       onLeave: () => {
         pin.style.visibility = 'hidden';
         pin.style.opacity = '0';
@@ -450,8 +451,10 @@ export function setupPCB3DExplodedView() {
       pcbGroups[4].position.z = pcbGroups[4].userData.baseZ + pcbGroups[4].userData.explosionZ * pcbExplosion.layer4;
 
       const maxExp = Math.max(pcbExplosion.layer1, pcbExplosion.layer2, pcbExplosion.layer3, pcbExplosion.layer4);
+      const aspect = Math.max(0.55, pcbCamera.aspect || 1);
+      const portraitScale = aspect < 1.15 ? Math.min(1.82, 1.18 / aspect) : 1;
       if (!pcbInteractive) {
-        pcbRadius = 650 + maxExp * 200;
+        pcbRadius = (650 + maxExp * 200) * portraitScale;
       }
     }
 

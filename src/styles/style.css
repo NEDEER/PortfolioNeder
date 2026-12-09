@@ -3510,7 +3510,13 @@ body.edit-mode .img-upload-overlay:hover {
 /* --- PHONE & SMALL TABLET (< 768px) --- */
 @media(max-width:768px) {
 
-  /* GLOBAL: prevent horizontal overflow on every section */
+  /* GLOBAL: prevent horizontal overflow on every section without collapsing ScrollTrigger pin spacers */
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100vw;
+  }
+
   section,
   .exploded-section,
   .projects-section,
@@ -3521,7 +3527,18 @@ body.edit-mode .img-upload-overlay:hover {
   .clients-section,
   .contact-section {
     max-width: 100vw;
-    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  .exploded-section,
+  .lusion-tunnel-section {
+    overflow: visible !important;
+    overflow-x: clip !important;
+  }
+
+  section[id],
+  #workbench {
+    scroll-margin-top: 76px;
   }
 
   nav.lusion-header .nav-links {
@@ -3838,11 +3855,7 @@ body.edit-mode .img-upload-overlay:hover {
     height: auto !important
   }
 
-  /* Fix any ScrollTrigger spacer issues on mobile — never display:none (hides children!) */
-  .pin-spacer {
-    height: auto !important;
-    padding: 0 !important
-  }
+  /* Keep GSAP ScrollTrigger .pin-spacer sizing intact so pinned #tunnel advances layout before #playground */
 
   /* Skills — native horizontal scroll on mobile (no GSAP pin) */
   .skills-section {
@@ -5969,8 +5982,15 @@ body.edit-mode .img-upload-overlay:hover {
 
   .pg-overlay {
     opacity: 1;
-    background: linear-gradient(180deg, transparent 40%, rgba(11, 15, 23, 0.85) 100%);
+    padding: 12px 10px;
+    background: linear-gradient(180deg, transparent 42%, rgba(11, 15, 23, 0.86) 100%);
     justify-content: flex-end;
+  }
+
+  .pg-overlay-btn {
+    padding: 7px 14px;
+    font-size: 10px;
+    letter-spacing: 0.9px;
   }
 }
 
@@ -7014,12 +7034,31 @@ body.edit-mode .img-upload-overlay:hover {
     gap: 14px;
   }
 
+  .lusion-playground-section {
+    padding: 84px 16px 44px;
+  }
+
+  .lusion-playground-head {
+    margin-bottom: 18px;
+  }
+
   .lusion-physics-controls {
     width: 100%;
+    gap: 10px;
   }
 
   .lusion-physics-modes {
     flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .lusion-mode-btn {
+    padding: 7px 11px;
+    font-size: 10px;
+  }
+
+  .lusion-tunnel-pin {
+    padding: 74px 16px 24px;
   }
 
   .lusion-tunnel-hud {
@@ -7027,8 +7066,21 @@ body.edit-mode .img-upload-overlay:hover {
     align-items: flex-start;
   }
 
-  .lusion-robot-hud {
+  .lusion-robot-hud.tl-hud {
     display: none;
+  }
+
+  .lusion-robot-hud.tr-hud {
+    left: 50%;
+    right: auto;
+    top: 10px;
+    transform: translateX(-50%);
+    font-size: 9px;
+    padding: 5px 10px;
+    max-width: calc(100% - 24px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .tunnel-journey-step span {
@@ -7036,12 +7088,12 @@ body.edit-mode .img-upload-overlay:hover {
   }
 
   .lusion-tunnel-stages {
-    min-height: 380px;
+    min-height: 340px;
   }
 
   .tunnel-ghost-year {
-    font-size: 80px;
-    bottom: 70px;
+    font-size: 72px;
+    bottom: 64px;
   }
 }
 

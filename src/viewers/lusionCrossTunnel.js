@@ -14,6 +14,7 @@ export function initLusionCrossTunnel() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
   const isMobile = window.innerWidth < 768;
 
   const renderer = new THREE.WebGLRenderer({
@@ -110,10 +111,11 @@ export function initLusionCrossTunnel() {
   const st = ScrollTrigger.create({
     trigger: section,
     start: 'top top',
-    end: '+=320%',
+    end: () => (window.innerWidth < 768 ? '+=240%' : '+=320%'),
     pin,
     scrub: 0.6,
     anticipatePin: 1,
+    invalidateOnRefresh: true,
     onEnter: () => { isActive = true; },
     onLeave: () => { isActive = false; },
     onEnterBack: () => { isActive = true; },
